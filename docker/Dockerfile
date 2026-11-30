@@ -49,6 +49,13 @@ RUN npm install -g "@deepseek-ai/dsh@${DSH_VERSION}" \
  && npm cache clean --force \
  && dsh --version
 
+# 安装 pnpm
+#   dsh 的插件管理（plugin add / 插件市场查询）内部 spawn `pnpm`，
+#   镜像里若没有会用 ENOENT 失败。npm 全局安装即可，无需 corepack enable。
+RUN npm install -g pnpm \
+ && npm cache clean --force \
+ && pnpm -v
+
 # 非 root 运行
 RUN mkdir -p /data/dsh /workspace \
  && chown -R node:node /data/dsh /workspace
